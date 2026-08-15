@@ -1,3 +1,24 @@
+@if (isSplashVisible) {
+  <div class="splash-screen" [class.is-closing]="isSplashClosing" role="status" aria-label="Chargement de SET Assurances">
+    <div class="splash-liquid splash-liquid-one" aria-hidden="true"></div>
+    <div class="splash-liquid splash-liquid-two" aria-hidden="true"></div>
+    <div class="splash-content">
+      <div class="splash-logo-wrap">
+        <img src="/assets/set-logo.png" alt="SET Assurances" />
+        <span class="splash-particle splash-particle-one" aria-hidden="true"></span>
+        <span class="splash-particle splash-particle-two" aria-hidden="true"></span>
+        <span class="splash-particle splash-particle-three" aria-hidden="true"></span>
+        <span class="splash-particle splash-particle-four" aria-hidden="true"></span>
+        <span class="splash-particle splash-particle-five" aria-hidden="true"></span>
+        <span class="splash-particle splash-particle-six" aria-hidden="true"></span>
+        <span class="splash-particle splash-particle-seven" aria-hidden="true"></span>
+        <span class="splash-particle splash-particle-eight" aria-hidden="true"></span>
+      </div>
+      <p>Votre sécurité. Notre engagement.</p>
+    </div>
+  </div>
+}
+
 <main>
   <section class="hero" id="accueil">
     <div class="hero-orbit hero-orbit-one"></div>
@@ -11,12 +32,7 @@
       </a>
 
       <a class="brand brand-header" href="#accueil" aria-label="SET Assurances - accueil" (click)="closeMenu()">
-        <svg class="brand-mark" viewBox="0 0 100 116" aria-hidden="true">
-          <path d="M50 4 91 18v39c0 27-16 44-41 55C25 101 9 84 9 57V18L50 4Z" fill="none" stroke="currentColor" stroke-width="7"/>
-          <path d="M50 10v96M17 31 50 42 83 31" fill="none" stroke="currentColor" stroke-width="3" opacity=".55"/>
-          <text x="50" y="75" text-anchor="middle" font-family="Arial, sans-serif" font-size="48" font-weight="800" fill="currentColor">ST</text>
-        </svg>
-        <span class="brand-name"><strong>SET</strong><small>ASSURANCES</small></span>
+        <img class="header-logo" src="/assets/logo-header.png" alt="SET Assurances" />
       </a>
 
       <button class="menu-toggle" type="button" aria-label="Ouvrir le menu" [attr.aria-expanded]="isMenuOpen" (click)="toggleMenu()">
@@ -43,13 +59,17 @@
         </div>
       </div>
 
-      <div class="hero-visual reveal-on-load" aria-label="Une famille protégée par SET Assurances">
-        <div class="visual-image"></div>
-        <div class="visual-shield">
-          <svg viewBox="0 0 100 116" aria-hidden="true"><path d="M50 4 91 18v39c0 27-16 44-41 55C25 101 9 84 9 57V18L50 4Z" fill="none" stroke="currentColor" stroke-width="7"/><text x="50" y="75" text-anchor="middle" font-family="Arial, sans-serif" font-size="42" font-weight="800" fill="currentColor">ST</text></svg>
-          <span>Protection<br /><strong>sur mesure</strong></span>
+      <div class="hero-visual reveal-on-load" aria-label="Logo SET Assurances">
+        <div class="hero-logo-display">
+          <img class="hero-logo-aura" src="/assets/set-logo.png" alt="" aria-hidden="true" />
+          <span class="hero-liquid-particle hero-liquid-particle-one" aria-hidden="true"></span>
+          <span class="hero-liquid-particle hero-liquid-particle-two" aria-hidden="true"></span>
+          <span class="hero-liquid-particle hero-liquid-particle-three" aria-hidden="true"></span>
+          <span class="hero-liquid-particle hero-liquid-particle-four" aria-hidden="true"></span>
+          <span class="hero-liquid-particle hero-liquid-particle-five" aria-hidden="true"></span>
+          <span class="hero-liquid-particle hero-liquid-particle-six" aria-hidden="true"></span>
+          <img src="/assets/set-logo.png" alt="Logo SET Assurances" />
         </div>
-        <div class="visual-caption"><span class="pulse"></span> Ensemble, sécurisons demain</div>
       </div>
     </div>
 

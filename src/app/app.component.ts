@@ -1,4 +1,4 @@
-import { AfterViewInit, Component, ElementRef, QueryList, ViewChildren } from '@angular/core';
+import { AfterViewInit, Component, ElementRef, OnDestroy, OnInit, QueryList, ViewChildren } from '@angular/core';
 
 interface ServiceCard {
   number: string;
@@ -20,8 +20,13 @@ interface AudienceCard {
   standalone: true,
   templateUrl: './app.component.html'
 })
-export class AppComponent implements AfterViewInit {
+export class AppComponent implements AfterViewInit, OnDestroy, OnInit {
   isMenuOpen = false;
+  isSplashVisible = true;
+  isSplashClosing = false;
+
+  private splashCloseTimer?: ReturnType<typeof setTimeout>;
+  private splashHideTimer?: ReturnType<typeof setTimeout>;
 
   @ViewChildren('revealItem', { read: ElementRef })
   private revealItems!: QueryList<ElementRef<HTMLElement>>;
@@ -40,6 +45,16 @@ export class AppComponent implements AfterViewInit {
     { label: 'Pour les professionnels', title: 'Vos ambitions bien protégées', image: 'https://images.unsplash.com/photo-1497366811353-6870744d04b2?auto=format&fit=crop&w=900&q=85' },
     { label: 'Pour les entreprises', title: 'Des risques maîtrisés', image: 'https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=900&q=85' }
   ];
+
+  ngOnInit(): void {
+    this.splashCloseTimer = setTimeout(() => {
+      this.isSplashClosing = true;
+    }, 1900);
+
+    this.splashHideTimer = setTimeout(() => {
+      this.isSplashVisible = false;
+    }, 2850);
+  }
 
   toggleMenu(): void {
     this.isMenuOpen = !this.isMenuOpen;
@@ -70,5 +85,10 @@ export class AppComponent implements AfterViewInit {
     );
 
     elements.forEach((element) => observer.observe(element));
+  }
+
+  ngOnDestroy(): void {
+    if (this.splashCloseTimer) clearTimeout(this.splashCloseTimer);
+    if (this.splashHideTimer) clearTimeout(this.splashHideTimer);
   }
 }
