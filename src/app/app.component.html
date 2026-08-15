@@ -33,7 +33,7 @@
     </header>
 
     <div class="hero-content page-shell">
-      <div class="hero-copy">
+      <div class="hero-copy reveal-on-load">
         <p class="eyebrow"><span></span> Courtage & conseil en assurances</p>
         <h1>Votre sécurité.<br /><em>Notre engagement.</em></h1>
         <p class="hero-intro">Nous comparons, négocions et construisons les protections qui vous permettent d'avancer avec confiance.</p>
@@ -43,7 +43,7 @@
         </div>
       </div>
 
-      <div class="hero-visual" aria-label="Une famille protégée par SET Assurances">
+      <div class="hero-visual reveal-on-load" aria-label="Une famille protégée par SET Assurances">
         <div class="visual-image"></div>
         <div class="visual-shield">
           <svg viewBox="0 0 100 116" aria-hidden="true"><path d="M50 4 91 18v39c0 27-16 44-41 55C25 101 9 84 9 57V18L50 4Z" fill="none" stroke="currentColor" stroke-width="7"/><text x="50" y="75" text-anchor="middle" font-family="Arial, sans-serif" font-size="42" font-weight="800" fill="currentColor">ST</text></svg>
@@ -63,7 +63,7 @@
     </div>
   </section>
 
-  <section class="intro-section page-shell" id="engagement">
+  <section #revealItem class="intro-section page-shell reveal" id="engagement">
     <div class="section-kicker">01 <span></span> L'esprit SET</div>
     <div class="intro-layout">
       <h2>Une expertise qui<br /><span>fait la différence.</span></h2>
@@ -74,7 +74,7 @@
     </div>
   </section>
 
-  <section class="solutions-section" id="solutions">
+  <section #revealItem class="solutions-section reveal" id="solutions">
     <div class="page-shell">
       <div class="section-heading">
         <div><div class="section-kicker">02 <span></span> Nos solutions</div><h2>Tout ce qui compte,<br /><span>bien protégé.</span></h2></div>
@@ -82,11 +82,21 @@
       </div>
       <div class="service-grid">
         @for (service of services; track service.number) {
-          <article class="service-card">
-            <div class="service-top"><span class="service-number">{{ service.number }}</span><span class="service-icon">{{ service.icon }}</span></div>
-            <h3>{{ service.title }}</h3>
-            <p>{{ service.description }}</p>
-            <a href="#contact" aria-label="Découvrir la solution {{ service.title }}">Découvrir <span>↗</span></a>
+          <article #revealItem class="service-card reveal reveal-card" [class.service-card-vip]="service.vip">
+            <div class="service-image">
+              <img [src]="service.image" [alt]="'Illustration de la solution ' + service.title" loading="lazy" />
+              <span class="service-number"><span>{{ service.number }}</span></span>
+              <span class="service-icon" aria-hidden="true">{{ service.icon }}</span>
+            </div>
+            <div class="service-body">
+              <h3>{{ service.title }}</h3>
+              <ul class="service-audiences">
+                @for (audience of service.audiences; track audience) {
+                  <li><span aria-hidden="true">✓</span>{{ audience }}</li>
+                }
+              </ul>
+              <a href="#contact" aria-label="Découvrir la solution {{ service.title }}">Découvrir <span>↗</span></a>
+            </div>
           </article>
         }
       </div>
@@ -95,8 +105,8 @@
   </section>
 
   <section class="claim-section page-shell" id="sinistre">
-    <div class="claim-image"></div>
-    <div class="claim-content">
+    <div #revealItem class="claim-image reveal"></div>
+    <div #revealItem class="claim-content reveal">
       <div class="section-kicker">03 <span></span> À vos côtés</div>
       <h2>Quand l'imprévu<br /><span>arrive, nous agissons.</span></h2>
       <p>De la déclaration au règlement, nos équipes vous accompagnent avec réactivité, clarté et détermination.</p>
@@ -105,21 +115,21 @@
     </div>
   </section>
 
-  <section class="audience-section page-shell">
+  <section #revealItem class="audience-section page-shell reveal">
     <div class="section-heading audience-heading">
       <div><div class="section-kicker">04 <span></span> Pour qui ?</div><h2>Une protection pour<br /><span>chaque projet.</span></h2></div>
       <p>Particuliers, professionnels ou grandes organisations : nous parlons votre langage.</p>
     </div>
     <div class="audience-grid">
       @for (audience of audiences; track audience.label) {
-        <article class="audience-card" [style.background-image]="'linear-gradient(180deg, transparent 25%, rgba(4, 19, 51, .92) 100%), url(' + audience.image + ')'">
+        <article #revealItem class="audience-card reveal reveal-card" [style.background-image]="'linear-gradient(180deg, transparent 25%, rgba(4, 19, 51, .92) 100%), url(' + audience.image + ')'">
           <div><small>{{ audience.label }}</small><h3>{{ audience.title }}</h3><span class="round-arrow">↗</span></div>
         </article>
       }
     </div>
   </section>
 
-  <section class="contact-section" id="contact">
+  <section #revealItem class="contact-section reveal" id="contact">
     <div class="contact-orbit"></div>
     <div class="page-shell contact-inner">
       <div><div class="section-kicker light">05 <span></span> Parlons de vous</div><h2>Construisons une<br /><em>protection durable.</em></h2></div>
@@ -127,7 +137,7 @@
     </div>
   </section>
 
-  <footer class="site-footer page-shell">
+  <footer #revealItem class="site-footer page-shell reveal">
     <a class="brand brand-footer" href="#accueil">
       <svg class="brand-mark" viewBox="0 0 100 116" aria-hidden="true"><path d="M50 4 91 18v39c0 27-16 44-41 55C25 101 9 84 9 57V18L50 4Z" fill="none" stroke="currentColor" stroke-width="7"/><text x="50" y="75" text-anchor="middle" font-family="Arial, sans-serif" font-size="48" font-weight="800" fill="currentColor">ST</text></svg>
       <span class="brand-name"><strong>SET</strong><small>ASSURANCES</small></span>

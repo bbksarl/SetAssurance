@@ -1,10 +1,12 @@
-import { Component } from '@angular/core';
+import { AfterViewInit, Component, ElementRef, QueryList, ViewChildren } from '@angular/core';
 
 interface ServiceCard {
   number: string;
   title: string;
-  description: string;
   icon: string;
+  image: string;
+  audiences: string[];
+  vip?: boolean;
 }
 
 interface AudienceCard {
@@ -18,14 +20,19 @@ interface AudienceCard {
   standalone: true,
   templateUrl: './app.component.html'
 })
-export class AppComponent {
+export class AppComponent implements AfterViewInit {
   isMenuOpen = false;
 
+  @ViewChildren('revealItem', { read: ElementRef })
+  private revealItems!: QueryList<ElementRef<HTMLElement>>;
+
   readonly services: ServiceCard[] = [
-    { number: '01', title: 'Assurance automobile', description: 'Une protection claire pour vos déplacements, votre flotte et vos collaborateurs.', icon: '🚘' },
-    { number: '02', title: 'Santé & prévoyance', description: 'Des garanties pensées pour prendre soin de vous et de vos équipes.', icon: '♡' },
-    { number: '03', title: 'Habitation & biens', description: 'Protégez ce qui compte avec des solutions adaptées à votre quotidien.', icon: '⌂' },
-    { number: '04', title: 'Professionnelle', description: 'Sécurisez votre activité, vos projets et votre responsabilité.', icon: '▣' }
+    { number: '01', title: 'YONOU NDAW', icon: '🎓', image: 'https://images.unsplash.com/photo-1523240795612-9a054b0db644?auto=format&fit=crop&w=900&q=85', audiences: ['Étudiants', 'Jeunes diplômés', 'Jeunes actifs', 'Jeunes couples'] },
+    { number: '02', title: 'SUTURA', icon: '♡', image: 'https://images.unsplash.com/photo-1511895426328-dc8714191300?auto=format&fit=crop&w=900&q=85', audiences: ['Couples', 'Jeunes mariés', 'Parents', 'Familles'] },
+    { number: '03', title: 'SAMA GNAKHEU', icon: '▣', image: 'https://images.unsplash.com/photo-1556761175-b413da4baf72?auto=format&fit=crop&w=900&q=85', audiences: ['Entrepreneurs', 'PME', 'Professions libérales', 'Commerçants'] },
+    { number: '04', title: 'TABAKH', icon: '⌂', image: 'https://images.unsplash.com/photo-1560518883-ce09059eeffa?auto=format&fit=crop&w=900&q=85', audiences: ['Promoteurs immobiliers', 'Entreprises de BTP', 'Investisseurs', 'Propriétaires'] },
+    { number: '05', title: 'MOBILITÉ & TRANSPORT', icon: '🚘', image: 'https://images.unsplash.com/photo-1519003722824-194d4455a60c?auto=format&fit=crop&w=900&q=85', audiences: ['Entreprises de transport', 'Logistique', 'Flottes automobiles', 'Transporteurs indépendants'] },
+    { number: '06', title: 'VIP SIGNATURE', icon: '💎', image: '/assets/vip-signature.png', audiences: ['Dirigeants & investisseurs', 'Grand patrimoine', 'Professions libérales haut de gamme', 'Expatriés & diaspora', 'Protection globale sur-mesure'], vip: true }
   ];
 
   readonly audiences: AudienceCard[] = [
@@ -40,5 +47,28 @@ export class AppComponent {
 
   closeMenu(): void {
     this.isMenuOpen = false;
+  }
+
+  ngAfterViewInit(): void {
+    const elements = this.revealItems.toArray().map((item) => item.nativeElement);
+
+    if (typeof IntersectionObserver === 'undefined') {
+      elements.forEach((element) => element.classList.add('is-visible'));
+      return;
+    }
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('is-visible');
+            observer.unobserve(entry.target);
+          }
+        });
+      },
+      { threshold: 0.14, rootMargin: '0px 0px -45px' }
+    );
+
+    elements.forEach((element) => observer.observe(element));
   }
 }
