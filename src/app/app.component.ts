@@ -45,8 +45,8 @@ export class AppComponent implements AfterViewInit, OnDestroy, OnInit {
   ];
 
   readonly audiences: AudienceCard[] = [
-    { label: 'Pour les particuliers', title: 'Votre sérénité au quotidien', image: '/assets/header-protection.png' },
-    { label: 'Pour les professionnels', title: 'Vos ambitions bien protégées', image: 'https://images.unsplash.com/photo-1573164574397-dd250bc8a598?auto=format&fit=crop&w=900&q=85' },
+    { label: 'Pour les particuliers', title: 'Votre sérénité au quotidien', image: '/assets/audience-family-african.png' },
+    { label: 'Pour les professionnels', title: 'Vos ambitions bien protégées', image: '/assets/audience-business-african.png' },
     { label: 'Pour les entreprises', title: 'Des risques maîtrisés', image: 'https://upload.wikimedia.org/wikipedia/commons/9/9a/Bridge_Construction_workers.jpg' }
   ];
 
